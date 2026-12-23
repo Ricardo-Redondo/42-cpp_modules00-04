@@ -19,11 +19,11 @@ Zombie::Zombie(std::string name): _name(name)
 
 Zombie::~Zombie(void)
 {
+    std::cout << "<debug> " << _name << " was destroyed\n";
     return ;
 }
 
 void Zombie::announce(void)
 {
-    std::string name = this->_name;
-    std::cout << name << ": BraiiiiiiinnnzzzZ..." << std::endl;
+    std::cout << _name << ": BraiiiiiiinnnzzzZ...";
 }

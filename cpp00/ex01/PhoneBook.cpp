@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 # include "PhoneBook.hpp"
+#include <cstdlib>
 
 PhoneBook::PhoneBook(): _contacts_added(0), _eof(false), _clear("\033[2J\033[H")
 {
@@ -22,7 +23,7 @@ PhoneBook::~PhoneBook() { return ; }
 static bool validate_pn(std::string pn)
 {
     if (pn.length() == 9) {
-        for (int i = 0; i < pn.length(); i++) {
+        for (size_t i = 0; i < pn.length(); i++) {
             if (!std::isdigit(pn[i]))
                 return (false);
         }
@@ -31,7 +32,7 @@ static bool validate_pn(std::string pn)
     else if (pn.length() == 14) {
         if (pn[0] != '+' || pn[4] != ' ')
             return (false);
-        for (int i = 5; i < pn.length(); i++) {
+        for (size_t i = 5; i < pn.length(); i++) {
             if (!std::isdigit(pn[i]))
                 return (false);
         }
@@ -187,7 +188,7 @@ void PhoneBook::_print_list()
             return ;
         if (input.length() == 1 && input[0] == 'q')
             return ;
-        for (int i = 0; i < input.length(); i++) {
+        for (size_t i = 0; i < input.length(); i++) {
             if (!(input[i] >= '0' && input[i] <= '7')) {
                 std::cout << "Invalid index\n";
                 usleep(3e6);

@@ -18,6 +18,7 @@ int main()
     
     std::cout << "Using heap allocation:" << std::endl;
     zombie->announce();
+    delete zombie;
     
     std::cout << std::endl << "Using stack allocation:" << std::endl;
     Zombie::randomChump("Gary");

@@ -1,7 +1,7 @@
 NAME = tests
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Wno-unused -Werror -g -std=c++98
-VAL = valgrind --leak-check=full --show-leak-kinds=all --track-origin=yes -s
+VAL = valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes -s
 
 OBJS_DIR = objs
 
@@ -9,11 +9,11 @@ SRCS = Account.cpp tests.cpp
 
 OBJS = $(addprefix $(OBJS_DIR)/, $(SRCS:.cpp=.o))
 
-.PHONY: all clean fclean re val
+.PHONY: all clean fclean re run valgrind
 
 all: $(NAME)
 
-%$(OBJS_DIR).o: %.cpp | $(OBJS_DIR)
+$(OBJS_DIR)/%.o: %.cpp | $(OBJS_DIR)
 	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJS_DIR):
@@ -22,7 +22,10 @@ $(OBJS_DIR):
 $(NAME): $(OBJS)
 	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
-val: all
+run: all
+	@./$(NAME)
+
+valgrind: all
 	$(VAL) ./$(NAME)
 
 clean:

@@ -17,9 +17,20 @@ Zombie::Zombie(std::string name): _name(name)
     return ;
 }
 
-Zombie::~Zombie(void)
+Zombie::Zombie(void)
 {
     return ;
+}
+
+Zombie::~Zombie(void)
+{
+    std::cout << "<debug> " << _name << " was destroyed\n";
+    return ;
+}
+
+void Zombie::set_name(std::string name)
+{
+    _name = name;
 }
 
 void Zombie::announce(void)

@@ -9,7 +9,7 @@ SRCS = Contact.cpp PhoneBook.cpp main.cpp
 
 OBJS = $(addprefix $(OBJS_DIR)/, $(SRCS:.cpp=.o))
 
-.PHONY: all clean fclean re val
+.PHONY: all clean fclean re run valgrind
 
 all: $(NAME)
 
@@ -22,7 +22,10 @@ $(OBJS_DIR):
 $(NAME): $(OBJS)
 	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
-val: all
+run: all
+	@./$(NAME)
+
+valgrind: all
 	$(VAL) ./$(NAME)
 
 clean:

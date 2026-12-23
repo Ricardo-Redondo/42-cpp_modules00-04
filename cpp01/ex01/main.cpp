@@ -14,5 +14,16 @@
 
 int main()
 {
+    Zombie z = Zombie("foo");
+    Zombie *horde = zombieHorde(10, "zombie");
+
+
+    std::cout << "Creating one Zombie\n"; 
+    z.announce();
     
+    std::cout << "Creating a Zombie horde\n";
+    for (int i = 0; i < 10; i++)
+        horde[i].announce();
+
+    delete [] horde;
 }
