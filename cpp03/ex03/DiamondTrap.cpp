@@ -1,8 +1,6 @@
 #include "DiamondTrap.hpp"
 #include <iostream>
 
-// ClapTrap is a virtual base: DiamondTrap constructs it directly, only once.
-// 100 hit points (FragTrap), 50 energy points (ScavTrap), 30 attack damage (FragTrap)
 DiamondTrap::DiamondTrap():
     ClapTrap("<unnamed>_clap_name", 100, 50, 30), FragTrap(), ScavTrap(), _name("<unnamed>") {
     std::cout << "DiamondTrap: " << _name << " was created!\n";

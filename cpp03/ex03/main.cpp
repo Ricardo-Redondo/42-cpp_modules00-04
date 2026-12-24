@@ -5,24 +5,24 @@ int main() {
     std::cout << "--- construction / destruction chaining ---\n";
     {
         DiamondTrap d("Chain");
-    }   // only one ClapTrap is built
+    }
 
     std::cout << "\n--- abilities ---\n";
     {
         DiamondTrap d("Diamond");
 
         d.whoAmI();
-        d.attack("target");         // ScavTrap's attack, FragTrap's 30 damage
-        d.guardGate();              // from ScavTrap
-        d.highFivesGuys();          // from FragTrap
+        d.attack("target");
+        d.guardGate();
+        d.highFivesGuys();
     }
 
     std::cout << "\n--- 100 hit points (FragTrap) ---\n";
     {
         DiamondTrap d("Tank");
 
-        d.takeDamage(99);           // still alive
-        d.takeDamage(1);            // dies
+        d.takeDamage(99);
+        d.takeDamage(1);
         d.attack("target");
     }
 
@@ -32,7 +32,7 @@ int main() {
 
         for (int i = 0; i < 50; i++)
             d.attack("target");
-        d.attack("target");         // 51st: no energy left
+        d.attack("target");
     }
 
     std::cout << "\n--- copy constructor ---\n";
@@ -42,8 +42,8 @@ int main() {
         DiamondTrap b(a);
 
         b.whoAmI();
-        b.takeDamage(1);            // dies: b copied a's 1 hit point
-        a.attack("target");         // a is still alive
+        b.takeDamage(1);
+        a.attack("target");
     }
 
     std::cout << "\n--- assignment ---\n";
@@ -55,7 +55,7 @@ int main() {
         b = a;
 
         b.whoAmI();
-        b.takeDamage(1);            // dies: b now has a's 1 hit point
+        b.takeDamage(1);
         a.attack("target");
     }
     return 0;

@@ -6,15 +6,15 @@ int main() {
     std::cout << "--- construction / destruction chaining ---\n";
     {
         ScavTrap s("Chain");
-    }   // ClapTrap is built first and destroyed last
+    }
 
     std::cout << "\n--- ClapTrap vs ScavTrap ---\n";
     {
         ClapTrap clap("Clap");
         ScavTrap scav("Scav");
 
-        clap.attack("target");      // 0 damage
-        scav.attack("target");      // 20 damage, ScavTrap's own message
+        clap.attack("target");
+        scav.attack("target");
         scav.guardGate();
     }
 
@@ -22,9 +22,9 @@ int main() {
     {
         ScavTrap s("Tank");
 
-        s.takeDamage(99);           // still alive
+        s.takeDamage(99);
         s.beRepaired(10);
-        s.takeDamage(11);           // dies
+        s.takeDamage(11);
         s.attack("target");
         s.beRepaired(10);
     }
@@ -35,7 +35,7 @@ int main() {
 
         for (int i = 0; i < 50; i++)
             s.attack("target");
-        s.attack("target");         // 51st: no energy left
+        s.attack("target");
         s.beRepaired(10);
     }
 
@@ -45,8 +45,8 @@ int main() {
         a.takeDamage(99);
         ScavTrap b(a);
 
-        b.takeDamage(1);            // dies: b copied a's 1 hit point
-        a.attack("target");         // a is still alive
+        b.takeDamage(1);
+        a.attack("target");
     }
 
     std::cout << "\n--- assignment ---\n";
@@ -56,7 +56,7 @@ int main() {
         a.takeDamage(99);
         b = a;
 
-        b.takeDamage(1);            // dies: b now has a's 1 hit point
+        b.takeDamage(1);
         a.attack("target");
     }
     return 0;

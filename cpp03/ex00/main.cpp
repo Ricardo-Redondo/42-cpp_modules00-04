@@ -22,13 +22,13 @@ int main() {
     ClapTrap c("C");
     c.takeDamage(9);
     ClapTrap d(c);
-    d.takeDamage(1);        // dies: d copied c's 1 hit point
-    c.attack("B");          // c is still alive: d is a separate object
+    d.takeDamage(1);
+    c.attack("B");
 
     std::cout << "\n--- assignment ---\n";
     ClapTrap e;
     e = c;
-    e.takeDamage(1);        // dies: e now has c's 1 hit point
+    e.takeDamage(1);
     c.attack("B");
 
     std::cout << "\n--- big numbers ---\n";
